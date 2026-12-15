@@ -8,4 +8,16 @@ services:
       - "3000:3000"
     environment:
       NODE_ENV: production
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${POSTGRES_USER:-oystrai}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_NAME: oystrai
+    networks:
+      - oystrai-net
     restart: unless-stopped
+
+networks:
+  oystrai-net:
+    external: true
+    name: oystrai-net

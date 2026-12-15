@@ -1,9 +1,24 @@
+import "reflect-metadata";
+import { AppDataSource } from "./data-source";
+
 const express = require('express') as typeof import('express');
 
-const app = express();
+async function main() {
+  await AppDataSource.initialize();
+  console.log("Connecté à la base de données");
 
-app.get('/', (req, res) => {
-  res.send('Hello World!');
+  const app = express();
+
+  app.get('/', (req, res) => {
+    res.send('Hello World!');
+  });
+
+  app.listen(3000, () => {
+    console.log("API en écoute sur le port 3000");
+  });
+}
+
+main().catch((err) => {
+  console.error("Échec du démarrage :", err);
+  process.exit(1);
 });
-
-app.listen(3000);
