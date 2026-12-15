@@ -2,10 +2,10 @@ services:
   db:
     image: postgres:16-alpine
     restart: unless-stopped
+    env_file:
+      - ../../../.env
     environment:
       POSTGRES_DB: oystrai
-      POSTGRES_USER: ${POSTGRES_USER:-oystrai}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Définir POSTGRES_PASSWORD dans db/.env}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:

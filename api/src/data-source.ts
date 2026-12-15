@@ -14,10 +14,6 @@ export const AppDataSource = new DataSource({
   type: "postgres",
   host: process.env.DB_HOST ?? "localhost",
   port: Number(process.env.DB_PORT ?? 5432),
-  username: requireEnv("DB_USER"),
-  password: requireEnv("DB_PASSWORD"),
-  database: requireEnv("DB_NAME"),
-  // Ne créer/modifier le schéma automatiquement qu'en dev local
   synchronize: process.env.DB_SYNCHRONIZE === "true",
   logging: false,
   entities: [User],
