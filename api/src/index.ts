@@ -1,5 +1,9 @@
+//api/src/index.ts
+
+
 import "reflect-metadata";
 import { AppDataSource } from "./data-source";
+import userRoutes from "./routes/userRoutes";
 
 const express = require('express') as typeof import('express');
 
@@ -9,9 +13,10 @@ async function main() {
 
   const app = express();
 
-  app.get('/', (req, res) => {
-    res.send('Hello World!');
-  });
+  app.use(express.json());
+  app.use(userRoutes);
+
+  
 
   app.listen(3000, () => {
     console.log("API en écoute sur le port 3000");

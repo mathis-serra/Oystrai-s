@@ -1,3 +1,5 @@
+//api/src/entities/User.ts
+
 import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()

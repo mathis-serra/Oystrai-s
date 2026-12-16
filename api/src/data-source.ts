@@ -1,6 +1,11 @@
+//api/src/data-sources.ts
+
+
 import "reflect-metadata";
 import { existsSync } from "node:fs";
 import { DataSource } from "typeorm";
+
+
 import { User } from "./entities/User";
 
 if (existsSync(".env")) {
@@ -22,7 +27,7 @@ export const AppDataSource = new DataSource({
   username: requireEnv("POSTGRES_USER"),
   password: requireEnv("POSTGRES_PASSWORD"),
   database: requireEnv("POSTGRES_NAME"),
-  synchronize: process.env.DB_SYNCHRONIZE === "true",
+  synchronize: process.env.POSTGRES_SYNCHRONIZE === "true",
   logging: false,
   entities: [User],
   subscribers: [],
